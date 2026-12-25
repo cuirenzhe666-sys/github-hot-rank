@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 215 28% 7%;
+    --foreground: 213 24% 92%;
+    --card: 215 21% 11%;
+    --card-foreground: 213 24% 92%;
+    --popover: 215 21% 12%;
+    --popover-foreground: 213 24% 92%;
+    --primary: 132 55% 40%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 215 14% 16%;
+    --secondary-foreground: 213 24% 92%;
+    --muted: 215 14% 15%;
+    --muted-foreground: 213 10% 58%;
+    --accent: 215 14% 17%;
+    --accent-foreground: 213 24% 92%;
+    --destructive: 3 82% 62%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 212 12% 21%;
+    --input: 212 12% 21%;
+    --ring: 132 55% 40%;
+    --radius: 0.625rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+    overflow-x: hidden;
+  }
+
+  body {
+    @apply bg-[#0d1117] text-[#e6edf3] antialiased;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(ellipse 80% 45% at 50% -15%, rgba(46, 160, 67, 0.12), transparent 65%),
+      radial-gradient(ellipse 60% 35% at 88% 8%, rgba(240, 136, 62, 0.09), transparent 60%);
+    background-attachment: fixed;
+  }
+}
+
+.heat-gradient-text {
+  background: linear-gradient(135deg, #ff7b72 0%, #f0883e 55%, #d29922 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtle-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(48, 54, 61, 0.25) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(48, 54, 61, 0.25) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Custom dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0d1117;
+}
+::-webkit-scrollbar-thumb {
+  background: #30363d;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #484f58;
+}
+
+/* Safe GitHub-like Markdown README styling */
+.gh-markdown {
+  color: #e6edf3;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.gh-markdown h1,
+.gh-markdown h2,
+.gh-markdown h3,
+.gh-markdown h4 {
+  margin-top: 1.35em;
+  margin-bottom: 0.6em;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #f0f6fc;
+}
+.gh-markdown h1 {
+  font-size: 1.45rem;
+  padding-bottom: 0.35em;
+  border-bottom: 1px solid #30363d;
+}
+.gh-markdown h2 {
+  font-size: 1.2rem;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid #21262d;
+}
+.gh-markdown h3 {
+  font-size: 1.05rem;
+}
+.gh-markdown p {
+  margin: 0.75em 0;
+}
+.gh-markdown a {
+  color: #58a6ff;
+  text-decoration: none;
+}
+.gh-markdown a:hover {
+  text-decoration: underline;
+}
+.gh-markdown ul,
+.gh-markdown ol {
+  margin: 0.6em 0;
+  padding-left: 1.5em;
+}
+.gh-markdown ul {
+  list-style-type: disc;
+}
+.gh-markdown ol {
+  list-style-type: decimal;
+}
+.gh-markdown li {
+  margin: 0.25em 0;
+}
+.gh-markdown code {
+  background: rgba(110, 118, 129, 0.25);
+  border-radius: 5px;
+  padding: 0.15em 0.4em;
+  font-size: 0.85em;
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+.gh-markdown pre {
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 0.9rem;
+  overflow-x: auto;
+  margin: 0.9em 0;
+}
+.gh-markdown pre code {
+  background: transparent;
+  padding: 0;
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+.gh-markdown blockquote {
+  margin: 0.9em 0;
+  padding: 0.25em 1em;
+  color: #8b949e;
+  border-left: 3px solid #30363d;
+  background: rgba(22, 27, 34, 0.6);
+  border-radius: 0 6px 6px 0;
+}
+.gh-markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.9em 0;
+  display: block;
+  overflow-x: auto;
+}
+.gh-markdown th,
+.gh-markdown td {
+  border: 1px solid #30363d;
+  padding: 0.45rem 0.7rem;
+  text-align: left;
+  font-size: 0.85rem;
+}
+.gh-markdown th {
+  background: #161b22;
+  font-weight: 600;
+}
+.gh-markdown img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+  margin: 0.4em 0;
+  display: inline-block;
+}
+.gh-markdown hr {
+  border: none;
+  border-top: 1px solid #30363d;
+  margin: 1.25em 0;
+}
