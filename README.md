@@ -1,5 +1,9 @@
 # 🔥 GitHub 热门项目热度榜（GitHub Hot Rank）
 
+[![Windows 安装](https://img.shields.io/badge/Windows-安装桌面应用-0078D6?logo=windows&logoColor=white)](https://wbapp-qo97rdh9k2oclqgihcau0b.app.workbuddy.cc/?sharecode=Y5ZZL73JDN&install=1&platform=windows)
+[![Android 安装](https://img.shields.io/badge/Android-安装到主屏-3DDC84?logo=android&logoColor=white)](https://wbapp-qo97rdh9k2oclqgihcau0b.app.workbuddy.cc/?sharecode=Y5ZZL73JDN&install=1&platform=android)
+[![在线体验](https://img.shields.io/badge/在线体验-立即打开-2ea043?logo=googlechrome&logoColor=white)](https://wbapp-qo97rdh9k2oclqgihcau0b.app.workbuddy.cc/?sharecode=Y5ZZL73JDN)
+
 ![Next.js 15](https://img.shields.io/badge/Next.js-15-000000?logo=nextdotjs&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?logo=tailwindcss&logoColor=white)
@@ -7,6 +11,18 @@
 ![License MIT](https://img.shields.io/badge/License-MIT-2ea043)
 
 面向中文开发者的 GitHub 实时热度榜单 Web 应用，采用 GitHub 原生深色科技风格（主色 `#2ea043` + 热度橙红渐变），帮助开发者一眼看清此刻 GitHub 上最火的 Top 50 开源项目。**无需配置 API Key 即可开箱运行。**
+
+### 安装到 Windows / Android（PWA）
+
+本项目支持 **PWA（渐进式 Web 应用）**：打开在线地址即可像原生应用一样安装到电脑桌面或手机主屏，离线时也会展示离线页。
+
+| 平台 | 一键入口 | 安装步骤 |
+| :---: | --- | --- |
+| Windows | [![Windows 安装](https://img.shields.io/badge/Windows-安装桌面应用-0078D6?logo=windows&logoColor=white)](https://wbapp-qo97rdh9k2oclqgihcau0b.app.workbuddy.cc/?sharecode=Y5ZZL73JDN&install=1&platform=windows) | 用 Chrome / Edge 打开链接 → 点击弹窗里的「一键安装到本机」→ 在浏览器确认框中点击「安装」，应用会出现在开始菜单与桌面 |
+| Android | [![Android 安装](https://img.shields.io/badge/Android-安装到主屏-3DDC84?logo=android&logoColor=white)](https://wbapp-qo97rdh9k2oclqgihcau0b.app.workbuddy.cc/?sharecode=Y5ZZL73JDN&install=1&platform=android) | 用 Chrome / Edge 打开链接 → 点击弹窗里的「一键安装到本机」（或浏览器菜单「添加到主屏幕」）→ 确认后主屏出现「GitHub 热榜」图标 |
+| iOS | — | 用 Safari 打开在线地址 → 分享按钮 → 「添加到主屏幕」 |
+
+> 也可以直接访问 [在线体验](https://wbapp-qo97rdh9k2oclqgihcau0b.app.workbuddy.cc/?sharecode=Y5ZZL73JDN)，点击右上角「安装」按钮随时唤起安装引导。
 
 ## 📸 界面预览
 
@@ -42,6 +58,11 @@
 
 ### 可选增强 · AI 一句话中文点评
 - 服务端 `.env.local` 配置 `OPENAI_API_KEY` 后，自动为 Top 20 项目生成一句话中文点评（兼容任意 OpenAI 接口）；未配置时自动隐藏，不阻塞主榜单。
+
+### 可选增强 · PWA 离线与安装
+- `app/manifest.ts` 声明应用名、主题色、`standalone` 显示模式与 192 / 512 / maskable 图标；图标由 `app/icons/[file]/route.tsx` 基于 `next/og` 动态生成。
+- `public/sw.js` 提供 Service Worker：静态资源缓存优先、API 网络优先并回退缓存、导航请求失败时回退到最近页面或 `public/offline.html`。
+- 顶部栏新增「安装」按钮（`components/pwa-client.tsx`），支持浏览器 `beforeinstallprompt` 一键安装，也提供 Windows / Android / iOS 分平台图文引导；带 `?install=1&platform=windows|android` 时自动弹出对应引导。
 
 ## 🛠️ 技术栈
 

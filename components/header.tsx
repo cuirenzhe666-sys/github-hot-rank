@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { InstallAppButton } from "@/components/pwa-client";
 import {
   Tooltip,
   TooltipContent,
@@ -94,6 +95,8 @@ export function Header({
         </div>
 
         <div className="flex w-full flex-wrap items-center justify-end gap-2 sm:w-auto">
+          <InstallAppButton />
+
           <Button
             variant={favoritesOnly ? "default" : "outline"}
             size="sm"
