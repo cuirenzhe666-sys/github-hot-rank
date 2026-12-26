@@ -1,6 +1,6 @@
 {
   "name": "github-hot-rank",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "GitHub 热门项目热度榜 - 中文可视化实时榜单",
   "scripts": {
@@ -8,7 +8,9 @@
     "build": "next build",
     "start": "next build && next start -H 0.0.0.0",
     "lint": "next lint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "build:windows": "node scripts/build-windows.mjs",
+    "build:android": "node scripts/build-android.mjs"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.6",

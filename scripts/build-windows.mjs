@@ -1,0 +1,13 @@
+import fs from "node:fs";
+import path from "node:path";
+import { createRequire } from "node:module";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { spawnSync } from "node:child_process";
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const desktop = path.join(root, "desktop");
+const require = createRequire(path.join(desktop, "package.json"));
+const { default: pngToIco } = await import(pathToFileURL(require.resolve("png-to-ico")).href);
+fs.writeFileSync(path.join(desktop, "icon.ico"), await pngToIco(path.join(desktop, "icon.png")));
+const result = spawnSync(process.execPath, [require.resolve("electron-builder/out/cli/cli.js"), "--win", "nsis", "--x64", "--publish", "never"], { cwd: desktop, env: process.env, stdio: "inherit" });
+if (result.error) throw result.error;
+process.exit(result.status ?? 1);

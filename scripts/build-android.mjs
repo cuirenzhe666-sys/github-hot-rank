@@ -1,0 +1,33 @@
+import fs from "node:fs";
+import path from "node:path";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const sdk = process.env.ANDROID_SDK_ROOT || process.env.ANDROID_HOME;
+const jdk = process.env.JAVA_HOME;
+if (!sdk || !jdk || !process.env.ANDROID_KEYSTORE || !process.env.ANDROID_KEY_PASSWORD) throw new Error("Set ANDROID_SDK_ROOT, JAVA_HOME, ANDROID_KEYSTORE and ANDROID_KEY_PASSWORD. Signing keys must never be committed.");
+const tools = path.join(sdk, "build-tools", "35.0.0");
+const androidJar = path.join(sdk, "platforms", "android-35", "android.jar");
+const build = path.join(root, "android", "build");
+const release = path.join(root, "release");
+for (const folder of [build, release, path.join(build, "classes"), path.join(build, "dex")]) fs.mkdirSync(folder, { recursive: true });
+const java = name => path.join(jdk, "bin", name + (process.platform === "win32" ? ".exe" : ""));
+const tool = name => path.join(tools, name + (process.platform === "win32" ? ".exe" : ""));
+function run(executable, args) {
+  const result = spawnSync(executable, args, { cwd: root, stdio: "inherit", env: process.env });
+  if (result.error) throw result.error;
+  if (result.status !== 0) throw new Error(path.basename(executable) + " failed: " + result.status);
+}
+run(tool("aapt2"), ["compile", "--dir", "android/app/src/main/res", "-o", path.join(build, "resources.zip")]);
+run(tool("aapt2"), ["link", "-o", path.join(build, "unsigned.apk"), "--manifest", "android/app/src/main/AndroidManifest.xml", "-I", androidJar, "--min-sdk-version", "26", "--target-sdk-version", "35", "--version-code", "110", "--version-name", "1.1.0", path.join(build, "resources.zip")]);
+run(java("javac"), ["-encoding", "UTF-8", "-source", "8", "-target", "8", "-classpath", androidJar, "-d", path.join(build, "classes"), "android/app/src/main/java/cn/githubhotrank/app/MainActivity.java"]);
+run(java("jar"), ["cf", path.join(build, "classes.jar"), "-C", path.join(build, "classes"), "."]);
+run(java("java"), ["-cp", path.join(tools, "lib", "d8.jar"), "com.android.tools.r8.D8", "--release", "--lib", androidJar, "--min-api", "26", "--output", path.join(build, "dex"), path.join(build, "classes.jar")]);
+run(java("jar"), ["uf", path.join(build, "unsigned.apk"), "-C", path.join(build, "dex"), "classes.dex"]);
+run(tool("zipalign"), ["-f", "-p", "4", path.join(build, "unsigned.apk"), path.join(build, "aligned.apk")]);
+const apk = path.join(release, "GitHub-Hot-Rank-1.1.0-android.apk");
+run(java("java"), ["-jar", path.join(tools, "lib", "apksigner.jar"), "sign", "--ks", process.env.ANDROID_KEYSTORE, "--ks-key-alias", "github-hot-rank", "--ks-pass", "env:ANDROID_KEY_PASSWORD", "--key-pass", "env:ANDROID_KEY_PASSWORD", "--out", apk, path.join(build, "aligned.apk")]);
+run(java("java"), ["-jar", path.join(tools, "lib", "apksigner.jar"), "verify", "--verbose", "--print-certs", apk]);
+run(tool("zipalign"), ["-c", "4", apk]);
+run(tool("aapt2"), ["dump", "badging", apk]);
+console.log("Built and verified:", apk);

@@ -1,0 +1,39 @@
+{
+  "name": "github-hot-rank-desktop",
+  "version": "1.1.0",
+  "description": "GitHub 热榜 Windows 联网客户端",
+  "author": "cuirenzhe666-sys",
+  "license": "MIT",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win nsis --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "png-to-ico": "3.0.1"
+  },
+  "build": {
+    "appId": "cn.githubhotrank.desktop",
+    "productName": "GitHub 热榜",
+    "asar": true,
+    "directories": { "output": "../release" },
+    "files": ["main.cjs", "app-config.json", "icon.png", "icon.ico", "package.json"],
+    "win": {
+      "icon": "icon.ico",
+      "artifactName": "GitHub-Hot-Rank-Setup-${version}-x64.exe",
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "GitHub 热榜",
+      "installerLanguages": ["zh_CN", "en_US"],
+      "language": "2052"
+    }
+  }
+}

@@ -1,7 +1,7 @@
 # 🔥 GitHub 热门项目热度榜（GitHub Hot Rank）
 
-[![Windows 安装](https://img.shields.io/badge/Windows-安装桌面应用-0078D6?logo=windows&logoColor=white)](https://wbapp-qo97rdh9k2oclqgihcau0b.app.workbuddy.cc/?sharecode=Y5ZZL73JDN&install=1&platform=windows)
-[![Android 安装](https://img.shields.io/badge/Android-安装到主屏-3DDC84?logo=android&logoColor=white)](https://wbapp-qo97rdh9k2oclqgihcau0b.app.workbuddy.cc/?sharecode=Y5ZZL73JDN&install=1&platform=android)
+[![Windows 安装包](https://img.shields.io/badge/Windows-下载_EXE_安装包-0078D6?logo=windows&logoColor=white)](https://github.com/cuirenzhe666-sys/github-hot-rank/releases/download/v1.1.0/GitHub-Hot-Rank-Setup-1.1.0-x64.exe)
+[![Android 安装包](https://img.shields.io/badge/Android-下载_APK_安装包-3DDC84?logo=android&logoColor=white)](https://github.com/cuirenzhe666-sys/github-hot-rank/releases/download/v1.1.0/GitHub-Hot-Rank-1.1.0-android.apk)
 [![在线体验](https://img.shields.io/badge/在线体验-立即打开-2ea043?logo=googlechrome&logoColor=white)](https://wbapp-qo97rdh9k2oclqgihcau0b.app.workbuddy.cc/?sharecode=Y5ZZL73JDN)
 
 ![Next.js 15](https://img.shields.io/badge/Next.js-15-000000?logo=nextdotjs&logoColor=white)
@@ -12,17 +12,26 @@
 
 面向中文开发者的 GitHub 实时热度榜单 Web 应用，采用 GitHub 原生深色科技风格（主色 `#2ea043` + 热度橙红渐变），帮助开发者一眼看清此刻 GitHub 上最火的 Top 50 开源项目。**无需配置 API Key 即可开箱运行。**
 
-### 安装到 Windows / Android（PWA）
+## 下载安装包 · v1.1.0
 
-本项目支持 **PWA（渐进式 Web 应用）**：打开在线地址即可像原生应用一样安装到电脑桌面或手机主屏，离线时也会展示离线页。
+**GitHub Releases 提供可直接下载的 Windows `.exe` 和 Android `.apk`，不是网页安装跳转。**
 
-| 平台 | 一键入口 | 安装步骤 |
-| :---: | --- | --- |
-| Windows | [![Windows 安装](https://img.shields.io/badge/Windows-安装桌面应用-0078D6?logo=windows&logoColor=white)](https://wbapp-qo97rdh9k2oclqgihcau0b.app.workbuddy.cc/?sharecode=Y5ZZL73JDN&install=1&platform=windows) | 用 Chrome / Edge 打开链接 → 点击弹窗里的「一键安装到本机」→ 在浏览器确认框中点击「安装」，应用会出现在开始菜单与桌面 |
-| Android | [![Android 安装](https://img.shields.io/badge/Android-安装到主屏-3DDC84?logo=android&logoColor=white)](https://wbapp-qo97rdh9k2oclqgihcau0b.app.workbuddy.cc/?sharecode=Y5ZZL73JDN&install=1&platform=android) | 用 Chrome / Edge 打开链接 → 点击弹窗里的「一键安装到本机」（或浏览器菜单「添加到主屏幕」）→ 确认后主屏出现「GitHub 热榜」图标 |
-| iOS | — | 用 Safari 打开在线地址 → 分享按钮 → 「添加到主屏幕」 |
+| 平台 | 下载链接 | 使用要求 |
+| --- | --- | --- |
+| Windows 10 / 11（x64） | [下载 Windows 安装包](https://github.com/cuirenzhe666-sys/github-hot-rank/releases/download/v1.1.0/GitHub-Hot-Rank-Setup-1.1.0-x64.exe) | 运行安装向导，安装后通过桌面或开始菜单打开 |
+| Android 8.0 及以上 | [下载 Android APK](https://github.com/cuirenzhe666-sys/github-hot-rank/releases/download/v1.1.0/GitHub-Hot-Rank-1.1.0-android.apk) | 下载后按系统提示允许下载来源安装应用；需可用的 Android System WebView |
+| 文件校验 | [SHA256SUMS.txt](https://github.com/cuirenzhe666-sys/github-hot-rank/releases/download/v1.1.0/SHA256SUMS.txt) | 可核对下载文件的 SHA-256 值 |
 
-> 也可以直接访问 [在线体验](https://wbapp-qo97rdh9k2oclqgihcau0b.app.workbuddy.cc/?sharecode=Y5ZZL73JDN)，点击右上角「安装」按钮随时唤起安装引导。
+[查看完整 Release 与所有附件](https://github.com/cuirenzhe666-sys/github-hot-rank/releases/tag/v1.1.0)
+
+- 两个安装包均为**联网客户端**，安装后在独立窗口中访问在线热榜；不包含离线本地数据服务。榜单和网页功能更新无需重新安装客户端。
+- Windows 使用 Electron + NSIS 安装向导；未配置商业代码签名证书，可能出现系统信誉提示，请先核对项目来源和文件校验值，不要关闭安全防护。
+- Android 使用原生 WebView，APK 已使用项目专用 RSA 密钥签名（v2 / v3）。仅声明联网权限，不提供原生 JavaScript 桥，不忽略 TLS 证书错误。
+- 联网客户端使用当前托管热榜地址；若该在线服务下线或地址改变，需要恢复服务或发布新的客户端版本。
+
+### 可选：浏览器安装（PWA）
+
+无需下载安装包也可以访问 [在线体验](https://wbapp-qo97rdh9k2oclqgihcau0b.app.workbuddy.cc/?sharecode=Y5ZZL73JDN)，点击右上角「安装」使用 Chrome / Edge 安装为 PWA。iOS 使用 Safari → 分享 →「添加到主屏幕」。PWA 是备用方式，与上面的 EXE / APK 安装包不同。
 
 ## 📸 界面预览
 
@@ -94,6 +103,22 @@ pnpm lint
 pnpm build
 pnpm start
 ```
+
+### 从源码构建安装包
+
+Windows 在 Windows 主机上运行：
+
+```bash
+cd desktop
+npm ci
+cd ..
+npm run build:windows
+# 产物：release/GitHub-Hot-Rank-Setup-1.1.0-x64.exe
+```
+
+Android 使用 JDK 17、Android SDK Platform 35 和 Build Tools 35.0.0，不依赖 Android Studio 或 Gradle。设置 `JAVA_HOME`、`ANDROID_SDK_ROOT`、`ANDROID_KEYSTORE`（项目签名密钥路径）、`ANDROID_KEY_PASSWORD`（通过环境变量提供），签名密钥别名必须是 `github-hot-rank`，然后运行 `npm run build:android`。输出为 `release/GitHub-Hot-Rank-1.1.0-android.apk`。
+
+原生源码在 `desktop/` 与 `android/app/src/main/`，构建入口在 `scripts/build-windows.mjs` 和 `scripts/build-android.mjs`。签名密钥及密码不得提交 Git，Android 后续更新必须保留同一签名密钥。
 
 ### 可选环境变量（`.env.local`）
 

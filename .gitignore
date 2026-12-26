@@ -33,3 +33,11 @@ pnpm-debug.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# native client dependencies, build outputs and signing secrets
+/desktop/node_modules/
+/release/
+/android/build/
+/.native-private/
+*.keystore
+*.jks
